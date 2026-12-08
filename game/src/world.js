@@ -403,7 +403,7 @@ export function createWorld(random) {
     const ctx = ctxFor(dt);
     if (p.role === 'GK') thinkKeeper(p, ctx);
     else thinkOutfield(p, ctx);
-    const speedMul = p.team === 1 ? diff().aiSpeed : 1;
+    const speedMul = (p.team === 1 ? diff().aiSpeed : 1) * (p.intent.speedMul || 1);
     moveToward(p, p.intent.mx, p.intent.my, dt, p.intent.sprint, speedMul);
     if (ball.ownerId === p.id) {
       if (p.intent.shoot > 0 && p.kickCooldown <= 0) doShoot(p, p.intent.shoot, null);

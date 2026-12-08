@@ -280,7 +280,7 @@ export function createRenderer(canvas) {
   // Players are drawn about a third larger than life so kits, numbers and run
   // cycles stay readable at contact-sheet size; the ball and aim line keep
   // their own scale, so a bigger figure never hides either.
-  const PLAYER_SCALE = 1.32;
+  const PLAYER_SCALE = 1.42;
 
   function drawPlayer(p, state) {
     const team = TEAMS[p.team];
@@ -623,9 +623,9 @@ export function createRenderer(canvas) {
     ];
     rows.forEach((row, i) => {
       const y = 288 + i * 37;
-      text(String(row[1]), cx - 155, y, 24, '#ffffff', 'right', 800);
-      text(row[0], cx, y, 19, PALETTE.muted, 'center', 600);
-      text(String(row[2]), cx + 155, y, 24, '#ffffff', 'left', 800);
+      text(String(row[1]), cx - 155, y, 27, '#ffffff', 'right', 800);
+      text(row[0], cx, y, 23, PALETTE.text, 'center', 700);
+      text(String(row[2]), cx + 155, y, 27, '#ffffff', 'left', 800);
     });
     for (const button of endButtons()) drawButton(button);
     text('R plays again · Esc returns to the title', cx, 592, 14.5, PALETTE.muted, 'center', 500);

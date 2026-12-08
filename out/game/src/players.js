@@ -351,6 +351,7 @@ export function thinkKeeper(p, ctx) {
   intent.shoot = 0;
   intent.tackle = false;
   intent.sprint = false;
+  intent.speedMul = 1;
 
   if (ball.ownerId === p.id) {
     intent.mx = lineX + dir * 26;
@@ -366,13 +367,14 @@ export function thinkKeeper(p, ctx) {
     // scaled by his skill and by how hard the ball was struck, and keeps them for the
     // whole flight — so a well-placed medium shot can beat him, a tame one cannot,
     // and Easy's keeper is visibly slower to read the game than Hard's.
-    const skill = p.team === 1 ? diff.keeperSkill : 0.78;
+    const skill = p.team === 1 ? diff.keeperSkill : 0.86;
+    intent.speedMul = 0.58 + skill * 0.38;
     if (!p.keeperSeenShot) {
       p.keeperSeenShot = true;
-      const speedFactor = Math.min(1.5, Math.max(0.55, ballSpeed(ball) / 620));
-      const errMax = (4 + (1 - skill) * 30) * speedFactor;
+      const speedFactor = Math.min(1.35, Math.max(0.5, ballSpeed(ball) / 700));
+      const errMax = (5 + (1 - skill) * 120) * speedFactor;
       p.keeperErr = (ctx.random() * 2 - 1) * errMax;
-      p.keeperReactT = 0.03 + (1 - skill) * 0.26 + ctx.random() * 0.035;
+      p.keeperReactT = 0.04 + (1 - skill) * 0.68 + ctx.random() * 0.04;
     }
     const t = Math.abs((lineX - ball.x) / (ball.vx || 1));
     const crossY = ball.y + ball.vy * Math.min(t, 1.2);
@@ -389,7 +391,7 @@ export function thinkKeeper(p, ctx) {
     intent.mx = lineX + dir * 6;
     intent.my = targetY;
     intent.sprint = true;
-    if (Math.abs(ball.x - lineX) < 150 && p.diveT <= 0) {
+    if (Math.abs(ball.x - lineX) < 110 && p.diveT <= 0) {
       p.diveT = 0.5;
       p.diveDir = Math.sign(targetY - p.y) || 1;
     }
